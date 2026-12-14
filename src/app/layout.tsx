@@ -5,7 +5,13 @@ import { getPerfil } from '@/lib/supabase/server';
 
 export const metadata: Metadata = {
   title: 'Conquistando a Perfeição · Calçados Beira Rio',
-  description: 'dia a dia na fronteira da perfeição',
+  description: 'Plataforma de formação do programa Conquistando a Perfeição, para as equipes da Calçados Beira Rio: cultura, liderança e práticas do mês.',
+  openGraph: {
+    title: 'Conquistando a Perfeição · Calçados Beira Rio',
+    description: 'Dia a dia na fronteira da perfeição. Formação para as equipes da Calçados Beira Rio, desde 2009.',
+    type: 'website',
+    locale: 'pt_BR',
+  },
   icons: { icon: '/icon-192.png', apple: '/icon-192.png' },
 };
 

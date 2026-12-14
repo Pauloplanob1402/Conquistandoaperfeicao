@@ -24,9 +24,12 @@ export default async function Home() {
       <section className="hero grande">
         <p className="kicker">Calçados Beira Rio · Conquistando a Perfeição</p>
         <h1 className="destaque">Dia a dia na <span>fronteira da perfeição</span></h1>
+        <p style={{ color: 'var(--cinza)', maxWidth: '36rem', margin: '0 auto' }}>
+          Plataforma de formação para as equipes da Calçados Beira Rio. Crie seu acesso com a sua unidade; a liberação passa por aprovação.
+        </p>
         <div className="botoes">
-          <Link className="botao" href="/login">Entrar</Link>
-          <Link className="botao claro" href="/cadastro">Criar acesso</Link>
+          <Link className="botao" href="/cadastro">Criar acesso</Link>
+          <Link className="botao claro" href="/login">Já tenho acesso, entrar</Link>
         </div>
       </section>
 
