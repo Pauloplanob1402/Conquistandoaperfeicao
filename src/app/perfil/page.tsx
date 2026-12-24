@@ -23,12 +23,13 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<{
   const completar = !perfil?.aceitou_termos_em || !perfil?.unidade_id;
   return (
     <main className="pagina estreito">
-      <h1>{completar ? 'Complete seu perfil' : 'Meu perfil'}</h1>
+      <h1>{completar ? 'Só falta isto para entrar' : 'Meu perfil'}</h1>
+      {completar && <p style={{ color: 'var(--cinza)', marginTop: 0 }}>Seu nome e a sua unidade, para a plataforma falar com você do jeito certo.</p>}
       {sp.erro === 'dados' && <p className="aviso">Informe seu nome e sua unidade.</p>}
       {sp.erro === 'aceite' && <p className="aviso">Para continuar, aceite os termos de uso e o aviso de privacidade.</p>}
-      <form action={salvar}>
-        <label htmlFor="nome">Nome</label><input id="nome" name="nome" defaultValue={perfil?.nome ?? ''} required />
-        <label htmlFor="unidade">Unidade</label>
+      <form className="form-cartao" action={salvar}>
+        <label htmlFor="nome">Seu nome completo</label><input id="nome" name="nome" defaultValue={perfil?.nome ?? ''} required />
+        <label htmlFor="unidade">Sua unidade</label>
         <select id="unidade" name="unidade" defaultValue={perfil?.unidade_id ?? ''} required>
           <option value="">Selecione a unidade</option>
           {(unidades ?? []).map((u: { id: string; nome: string }) => <option key={u.id} value={u.id}>{u.nome}</option>)}
@@ -36,7 +37,7 @@ export default async function Perfil({ searchParams }: { searchParams: Promise<{
         {!perfil?.aceitou_termos_em && (
           <p className="check"><input id="aceite" name="aceite" type="checkbox" required /><label htmlFor="aceite">Li e aceito os <Link href="/termos" target="_blank">termos de uso</Link> e o <Link href="/privacidade" target="_blank">aviso de privacidade</Link>.</label></p>
         )}
-        <p><button type="submit">Salvar</button></p>
+        <p><button type="submit">{completar ? 'Salvar e continuar' : 'Salvar'}</button></p>
       </form>
     </main>
   );
